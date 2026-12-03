@@ -1,0 +1,12 @@
+{
+  "name": "christensen-equity-skills",
+  "version": "1.0.0",
+  "description": "The full Christensen Equity skills library: venture building, marketing, operations, engineering, agent ops, and productivity playbooks.",
+  "author": {
+    "name": "Austin Christensen"
+  },
+  "homepage": "https://austinchristensen.tech/skills",
+  "repository": "https://github.com/AustinNChristensen/austinnchristensen-web",
+  "license": "MIT",
+  "keywords": ["skills", "agents", "startups", "operations", "marketing"]
+}

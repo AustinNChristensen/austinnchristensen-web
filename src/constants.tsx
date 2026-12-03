@@ -24,6 +24,7 @@ export interface NavigationItem {
 export const navigationItems: NavigationItem[] = [
     { name: 'About', href: '/about', visible: true  },
     { name: 'Projects', href: '/projects', visible: true  },
+    { name: 'Skills', href: '/skills', visible: true },
     { name: 'Contact', href: '/contact', visible: true },
     { name: 'Uses', href: '/uses', visible: true  },
 ];

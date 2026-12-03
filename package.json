@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "test:projects": "node --test tests/projects.test.mjs"
+    "test:projects": "node --test tests/projects.test.mjs",
+    "test:skills": "node --test tests/skills.test.mjs tests/skills-pages.test.mjs"
   },
   "browserslist": "defaults, not ie <= 11",
   "dependencies": {
@@ -28,6 +29,8 @@
     "clsx": "^2.1.0",
     "fast-glob": "^3.2.11",
     "feed": "^4.2.2",
+    "gray-matter": "^4.0.3",
+    "marked": "^15.0.12",
     "next": "14.2.35",
     "next-themes": "^0.2.1",
     "react": "^18.2.0",
