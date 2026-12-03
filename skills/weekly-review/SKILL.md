@@ -10,7 +10,7 @@ metadata:
   version: "1.0.0"
   author: Austin Christensen
   publisher: Christensen Equity
-  related: [promise-ledger, kpi-scorecard, hours-from-git, investor-update, meeting-to-actions]
+  related: [promise-ledger, kpi-scorecard, meeting-to-actions]
 ---
 
 # Weekly Review

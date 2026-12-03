@@ -4,7 +4,7 @@
     "name": "Christensen Equity"
   },
   "metadata": {
-    "description": "Open agent skills from Christensen Equity, built by Austin Christensen. Browse them at https://austinchristensen.tech/skills"
+    "description": "Open agent skills from Christensen Equity, built by Austin Christensen. Browse them at https://www.austinchristensen.tech/skills"
   },
   "plugins": [
     {
@@ -14,7 +14,7 @@
       "author": {
         "name": "Austin Christensen"
       },
-      "homepage": "https://austinchristensen.tech/skills",
+      "homepage": "https://www.austinchristensen.tech/skills",
       "license": "MIT",
       "category": "productivity"
     }

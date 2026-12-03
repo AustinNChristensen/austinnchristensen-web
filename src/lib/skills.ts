@@ -11,7 +11,7 @@ import matter from 'gray-matter'
 export const SKILLS_DIR = path.join(process.cwd(), 'skills')
 
 export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL || 'https://austinchristensen.tech'
+  process.env.NEXT_PUBLIC_SITE_URL || 'https://www.austinchristensen.tech'
 
 export const PUBLISHER = 'Christensen Equity'
 export const AUTHOR = 'Austin Christensen'

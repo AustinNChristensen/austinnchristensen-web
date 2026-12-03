@@ -10,7 +10,7 @@ metadata:
   version: "1.0.0"
   author: Austin Christensen
   publisher: Christensen Equity
-  related: [ops-leak-audit, investor-update, weekly-review, sop-writer]
+  related: [ops-leak-audit, weekly-review, sop-writer]
 ---
 
 # KPI Scorecard
@@ -69,4 +69,4 @@ Provide the table so it can go straight into a spreadsheet.
 
 ## Handoff
 
-When a red points at a broken process, use `ops-leak-audit` to find the leak and `sop-writer` to fix the process. Monthly roll-ups of the same numbers feed `investor-update`.
+When a red points at a broken process, use `ops-leak-audit` to find the leak and `sop-writer` to fix the process.
