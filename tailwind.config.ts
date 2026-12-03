@@ -4,8 +4,13 @@ import { type Config } from 'tailwindcss'
 import typographyStyles from './typography'
 
 export default {
-  content: ['./src/**/*.{js,jsx,ts,tsx}'],
-  darkMode: 'selector',
+  content: [
+    './src/**/*.{js,jsx,ts,tsx,mdx}',
+    './mdx-components.tsx',
+  ],
+  // next-themes is configured with attribute="class" (src/app/providers.tsx),
+  // so it toggles a `dark` class on <html>.
+  darkMode: 'class',
   plugins: [typographyPlugin],
   theme: {
     fontSize: {
