@@ -113,9 +113,9 @@ export function parseSkill(dirName: string, raw: string, files: string[] = ['SKI
 
   return {
     name: dirName,
-    title: meta.title,
-    description: data.description.trim(),
-    summary: meta.summary.trim(),
+    title: String(meta.title),
+    description: String(data.description).trim(),
+    summary: String(meta.summary).trim(),
     category: meta.category as CategorySlug,
     tags: asStringArray(meta.tags),
     version: String(meta.version ?? '1.0.0'),

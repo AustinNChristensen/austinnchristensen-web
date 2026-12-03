@@ -4,7 +4,6 @@ import { notFound } from 'next/navigation'
 import { marked } from 'marked'
 
 import { Container } from '@/components/Container'
-import { Prose } from '@/components/Prose'
 import { CommandBlock } from '@/components/skills/CopyButton'
 import {
   REPO,
@@ -15,6 +14,26 @@ import {
 } from '@/lib/skills'
 
 export const dynamicParams = false
+
+// The site's Tailwind config has no typography plugin, so the rendered
+// SKILL.md is styled here directly.
+const SKILL_BODY = [
+  'mt-12 text-base leading-7 text-zinc-600 dark:text-zinc-400',
+  '[&_h1]:hidden',
+  '[&_h2]:mt-12 [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:text-zinc-900 dark:[&_h2]:text-zinc-100',
+  '[&_h3]:mt-8 [&_h3]:text-base [&_h3]:font-semibold [&_h3]:text-zinc-900 dark:[&_h3]:text-zinc-100',
+  '[&_p]:mt-4 [&_strong]:font-semibold [&_strong]:text-zinc-900 dark:[&_strong]:text-zinc-100',
+  '[&_ul]:mt-4 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-6',
+  '[&_ol]:mt-4 [&_ol]:list-decimal [&_ol]:space-y-2 [&_ol]:pl-6',
+  '[&_li>ul]:mt-2 [&_li>ol]:mt-2 marker:text-zinc-400',
+  '[&_a]:font-medium [&_a]:text-teal-600 dark:[&_a]:text-teal-400',
+  '[&_blockquote]:mt-4 [&_blockquote]:border-l-2 [&_blockquote]:border-teal-500 [&_blockquote]:pl-4 [&_blockquote]:italic',
+  '[&_:not(pre)>code]:rounded [&_:not(pre)>code]:bg-zinc-100 [&_:not(pre)>code]:px-1 [&_:not(pre)>code]:py-0.5 [&_:not(pre)>code]:text-sm [&_:not(pre)>code]:text-zinc-800 dark:[&_:not(pre)>code]:bg-zinc-800 dark:[&_:not(pre)>code]:text-zinc-200',
+  '[&_pre]:mt-4 [&_pre]:overflow-x-auto [&_pre]:rounded-lg [&_pre]:bg-zinc-900 [&_pre]:p-4 [&_pre]:text-xs [&_pre]:leading-5 [&_pre]:text-zinc-100',
+  '[&_table]:mt-4 [&_table]:block [&_table]:w-full [&_table]:overflow-x-auto [&_table]:text-sm',
+  '[&_th]:border-b [&_th]:border-zinc-200 [&_th]:px-2 [&_th]:py-1.5 [&_th]:text-left [&_th]:font-semibold [&_th]:text-zinc-900 dark:[&_th]:border-zinc-700 dark:[&_th]:text-zinc-100',
+  '[&_td]:border-b [&_td]:border-zinc-100 [&_td]:px-2 [&_td]:py-1.5 [&_td]:align-top dark:[&_td]:border-zinc-800',
+].join(' ')
 
 export function generateStaticParams() {
   return getAllSkills().map((s) => ({ slug: s.name }))
@@ -104,7 +123,11 @@ export default function SkillPage({ params }: { params: { slug: string } }) {
             <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">{skill.description}</p>
           </section>
 
-          <Prose className="mt-12" data-mdx-content dangerouslySetInnerHTML={{ __html: html }} />
+          <div
+            data-mdx-content
+            className={SKILL_BODY}
+            dangerouslySetInnerHTML={{ __html: html }}
+          />
 
           {related.length > 0 && (
             <section aria-labelledby="related" className="mt-16 border-t border-zinc-100 pt-10 dark:border-zinc-700/40">
