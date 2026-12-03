@@ -35,6 +35,43 @@ const FORBIDDEN = [
   /~\/\.openclaw/,
   /\+?1?[ (-]*\d{3}[) -]*\d{3}-\d{4}\b/, // phone numbers
   /[\w.+-]+@[\w-]+\.[\w.]+/, // email addresses
+  // The owner's own identifiers: name, handles, companies, products, past employers.
+  /Christensen/i, // publisher/author belong in metadata only, never in skill text
+  /AustinNChristensen/i,
+  /theAustinNC/i,
+  /Smart ?Locker/i,
+  /BrandMan/i,
+  /HivePlane/i,
+  /Discover Financial/i,
+  /\bHCSC\b/,
+  /Blue Cross/i,
+  /Kin \+ Carta/i,
+  /\bHarmons\b/i,
+  /\bYNAB\b/,
+  /QuickBooks/i,
+  /\bGH ?101\b/,
+  /Salt Lake/i,
+  /\bUtah\b/i,
+  /\bOmaha\b/i,
+  /\bNebraska\b/i,
+  /Mountain Time/i,
+  /\/home\/\w+/, // absolute home-directory paths
+  /~\/(Projects|workspace|Library)\b/,
+  /\bmemory\/[\w-]+\.(md|json)\b/, // private agent memory files
+  /HEARTBEAT\.md|MEMORY\.md|PROMPT\.md/,
+  /iMessage|bluebubbles/i,
+  // Anything shaped like a real credential or account identifier.
+  /\bsk-[A-Za-z0-9_-]{16,}/, // OpenAI/Anthropic-style keys
+  /\b(ghp|gho|ghs|github_pat)_[A-Za-z0-9_]{16,}/, // GitHub tokens
+  /\bAKIA[0-9A-Z]{16}\b/, // AWS access keys
+  /\bxox[abprs]-[A-Za-z0-9-]{10,}/, // Slack tokens
+  /\b(sk|pk|rk)_(live|test)_[A-Za-z0-9]{10,}/, // Stripe keys
+  /\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}/, // JWTs
+  /-----BEGIN [A-Z ]*PRIVATE KEY-----/,
+  /\bapp[A-Za-z0-9]{14}\b/, // Airtable base ids
+  /\bact_\d{6,}\b/, // Meta ad account ids
+  /\b\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\b/, // IP addresses
+  /\b[a-z]{20}\.supabase\.co\b/, // Supabase project refs
 ]
 
 const dirs = readdirSync(ROOT).filter(
@@ -42,7 +79,11 @@ const dirs = readdirSync(ROOT).filter(
 )
 const skills = dirs.map((dir) => {
   const raw = readFileSync(join(ROOT, dir, 'SKILL.md'), 'utf8')
-  return { dir, raw, ...matter(raw) }
+  try {
+    return { dir, raw, ...matter(raw) }
+  } catch (error) {
+    return { dir, raw, data: {}, content: '', error }
+  }
 })
 const names = new Set(dirs)
 
@@ -50,8 +91,9 @@ test('the library is large enough to be worth publishing', () => {
   assert.ok(skills.length >= 40, `only ${skills.length} skills`)
 })
 
-for (const { dir, data, content, raw } of skills) {
+for (const { dir, data, content, raw, error } of skills) {
   test(`skills/${dir}/SKILL.md is valid`, () => {
+    assert.ifError(error)
     assert.equal(data.name, dir, 'name must match folder')
     assert.match(dir, /^[a-z0-9]+(-[a-z0-9]+)*$/)
     assert.ok(dir.length <= 64)
