@@ -12,6 +12,7 @@ import {
   getSkill,
   installCommand,
 } from '@/lib/skills'
+import { pageMetadata } from '@/lib/metadata'
 
 export const dynamicParams = false
 
@@ -42,10 +43,11 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
   const skill = getSkill(params.slug)
   if (!skill) return {}
-  return {
+  return pageMetadata({
     title: `${skill.title} skill`,
     description: skill.summary,
-  }
+    path: `/skills/${skill.name}`,
+  })
 }
 
 export default function SkillPage({ params }: { params: { slug: string } }) {

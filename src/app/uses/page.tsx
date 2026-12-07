@@ -1,6 +1,8 @@
+import { type Metadata } from 'next';
 import { Card } from '@/components/Card';
 import { Section } from '@/components/Section';
 import { SimpleLayout } from '@/components/SimpleLayout';
+import { pageMetadata } from '@/lib/metadata'
 
 function ToolsSection({
     children,
@@ -26,7 +28,8 @@ function Tool({
 }) {
     return (
         <Card as="li">
-            <Card.Title as="h3" href={href}>
+            {/* Outbound product links are affiliate or referral links. */}
+            <Card.Title as="h3" href={href} rel="sponsored">
                 {title}
             </Card.Title>
             <Card.Description>{children}</Card.Description>
@@ -34,11 +37,12 @@ function Tool({
     );
 }
 
-export const metadata = {
-    title: 'Uses',
-    description:
-        'Software and products I love and use + other gadgets I recommend.',
-};
+export const metadata: Metadata = pageMetadata({
+  title: 'Uses',
+  description:
+    'Software and products I love and use + other gadgets I recommend.',
+  path: '/uses',
+})
 
 const UsesItems = [
     {
@@ -47,10 +51,10 @@ const UsesItems = [
             {
                 title: '14” MacBook Pro, M1 Pro, 16GB RAM (2021)',
                 description:
-                    'I switched from an Intel-based 13” MacBook Pro prior to this and the upgrade as been well worth it. The perfromance is great and the battery life is even better. I never hear the fans come on and the base Pro chip with 16GB of RAM is more than enough for web development',
+                    'I switched from an Intel-based 13” MacBook Pro prior to this and the upgrade has been well worth it. The performance is great and the battery life is even better. I never hear the fans come on and the base Pro chip with 16GB of RAM is more than enough for web development',
             },
             {
-                title: 'LG 34" Ultrawide Curved WHQD Monitor',
+                title: 'LG 34" Ultrawide Curved WQHD Monitor',
                 link: 'https://amzn.to/3SnlMyO',
                 description:
                     'This monitor is a game changer for me. I can have multiple windows open side by side and still have plenty of room to work. The curve is a nice touch too as it keeps your focal length consistent all the way to the edges.',

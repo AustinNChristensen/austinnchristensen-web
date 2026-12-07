@@ -2,6 +2,8 @@ import { type Metadata } from 'next'
 import Link from 'next/link'
 
 import { SimpleLayout } from '@/components/SimpleLayout'
+import { GitHubIcon, LinkedInIcon, XIcon } from '@/components/SocialIcons'
+import { pageMetadata } from '@/lib/metadata'
 import { GitHubIcon, XIcon } from '@/components/SocialIcons'
 
 function SocialLink({
@@ -37,10 +39,12 @@ function MailIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
   )
 }
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Contact',
-  description: "Get in touch -- I'm always open to interesting conversations.",
-}
+  description:
+    "Get in touch -- I'm always open to interesting conversations.",
+  path: '/contact',
+})
 
 export default function Contact() {
   return (

@@ -14,12 +14,21 @@ import {
   categoryName,
   getAllSkills,
 } from '@/lib/skills'
+import { pageMetadata } from '@/lib/metadata'
 
-export const metadata: Metadata = {
+const baseMetadata = pageMetadata({
   title: 'Skills Library',
   description:
     'A free, open library of AI agent skills from Christensen Equity, built by Austin Christensen: playbooks for launching, marketing, and operating software businesses with agents.',
-  alternates: { types: { 'application/json': '/skills/index.json' } },
+  path: '/skills',
+})
+
+export const metadata: Metadata = {
+  ...baseMetadata,
+  alternates: {
+    ...baseMetadata.alternates,
+    types: { 'application/json': '/skills/index.json' },
+  },
 }
 
 export default function SkillsPage() {
