@@ -1,4 +1,3 @@
-import logoHyatt from '@/images/logos/hyatt.svg';
 import logoKin from '@/images/logos/kin.svg';
 import logoHCSC from '@/images/logos/hcsc.svg';
 import logoDiscover from '@/images/logos/discover.svg';
@@ -78,7 +77,7 @@ export const socialNavigation = [
     },
     {
         name: 'LinkedIn',
-        visible: true,
+        visible: false,
         href: 'https://www.linkedin.com/in/austinnchristensen/',
         icon: LinkedInIcon
     }
@@ -93,16 +92,6 @@ export interface Role {
 }
 
 export const resumeItems: Array<Role> = [
-        {
-            company: 'Hyatt',
-            title: 'Senior Software Engineer',
-            logo: logoHyatt,
-            start: '2020',
-            end: {
-                label: 'Present',
-                dateTime: new Date().getFullYear().toString(),
-            },
-        },
         {
             company: 'Smart Locker USA',
             title: 'CTO',

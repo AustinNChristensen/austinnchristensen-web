@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { SimpleLayout } from '@/components/SimpleLayout'
 import { GitHubIcon, LinkedInIcon, XIcon } from '@/components/SocialIcons'
 import { pageMetadata } from '@/lib/metadata'
+import { GitHubIcon, XIcon } from '@/components/SocialIcons'
 
 function SocialLink({
   href,
@@ -62,9 +63,6 @@ export default function Contact() {
           </Link>
           <SocialLink href="https://github.com/AustinNChristensen" icon={GitHubIcon}>
             github.com/AustinNChristensen
-          </SocialLink>
-          <SocialLink href="https://www.linkedin.com/in/austinnchristensen/" icon={LinkedInIcon}>
-            linkedin.com/in/austinnchristensen
           </SocialLink>
           <SocialLink href="https://twitter.com/theAustinNC" icon={XIcon}>
             @theAustinNC
