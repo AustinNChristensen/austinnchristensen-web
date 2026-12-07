@@ -66,7 +66,7 @@ export default function Projects() {
   return (
     <SimpleLayout
       title="Software I've built and shipped."
-      intro="I've spent the last several years building products alongside my engineering career, from my current work on BrandMan to Smart Locker USA, which I grew and sold."
+      intro="These are the businesses I've built and own through Christensen Equity, my holding company, from BrandMan, which I'm building now, to Smart Locker USA, which I grew and sold."
     >
       <ul
         role="list"

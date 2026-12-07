@@ -5,9 +5,11 @@ import { SocialLink } from '@/components/SocialLink/SocialLink';
 import { socialNavigation } from '@/constants';
 import { homePageHeader } from '@/content/homePageContent';
 import { getAllArticles } from '@/lib/articles';
+import { getAllSkills } from '@/lib/skills';
 
 export default async function Home() {
     let articles = (await getAllArticles()).slice(0, 4);
+    const skillCount = getAllSkills().length;
 
     return (
         <>
@@ -34,7 +36,7 @@ export default async function Home() {
                 </div>
             </Container>
             <PhotosHomeBanner />
-            <ArticlesHomePreview articles={articles} />
+            <ArticlesHomePreview articles={articles} skillCount={skillCount} />
         </>
     );
 }

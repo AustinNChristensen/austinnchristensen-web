@@ -64,21 +64,27 @@ export default function About() {
                 </div>
                 <div className="lg:order-first lg:row-span-2">
                     <h1 className="text-4xl font-bold tracking-tight text-zinc-800 sm:text-5xl dark:text-zinc-100">
-                        I&apos;m Austin Christensen. I live in Salt Lake City, where
-                        I build software and ship products.
+                        I&apos;m Austin Christensen. I build, buy, and run small
+                        software businesses, with AI agents doing the work of a team.
                     </h1>
                     <div className="mt-6 space-y-7 text-base text-zinc-600 dark:text-zinc-400">
                         <p>
-                            I&apos;m a full-stack software engineer with a decade of experience building web applications at scale. I work across large enterprise systems and my own software products.
+                            I&apos;m a full-stack software engineer with a decade of experience building systems at enterprise scale, serving more than 100 million users. That work taught me how software holds up under real load. Building my own products taught me how little of that machinery a small business actually needs.
                         </p>
                         <p>
-                            Outside of my day job, I build and ship my own software products. I founded Smart Locker USA, a SaaS platform for meat processors that I grew and sold. These days I&apos;m focused on Backcountry Hunter, a gear management app for hunters and backcountry athletes, and Points Mafia, a newsletter and toolset for travel rewards enthusiasts.
+                            I founded Smart Locker USA, a SaaS platform for meat processors, and grew and sold it. Today I run{' '}
+                            <a href="https://christensenequity.com" className="text-teal-500 hover:text-teal-600 dark:text-teal-400">Christensen Equity</a>, a small holding company that builds and owns software businesses for the long term, including BrandMan, Backcountry Hunter, and Points Mafia.
                         </p>
                         <p>
-                            My stack of choice is TypeScript, Next.js, React, and Supabase -- I lean toward managed services and clean architecture that lets small teams move fast without incurring technical debt they can&apos;t pay back.
+                            I run these businesses with a small team of AI agents. The playbooks they follow, for research, launches, marketing, and operations, are published as a free{' '}
+                            <Link href="/skills" className="text-teal-500 hover:text-teal-600 dark:text-teal-400">skills library</Link>{' '}
+                            anyone can install. I write about what works, what breaks, and the numbers behind it.
                         </p>
                         <p>
-                            When I&apos;m not at a keyboard, I&apos;m usually on skis in the Wasatch, on a bike, or on a tennis court. Salt Lake City is a good place to be if you want to keep that balance.
+                            My stack of choice is TypeScript, Next.js, React, and Supabase. I lean toward managed services and clean architecture that let small teams move fast without taking on technical debt they can&apos;t pay back.
+                        </p>
+                        <p>
+                            When I&apos;m not at a keyboard, I&apos;m usually on skis in the Wasatch, on a bike, or on a tennis court.
                         </p>
                     </div>
                 </div>
