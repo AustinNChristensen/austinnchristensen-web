@@ -5,6 +5,20 @@ import { SocialLink } from '@/components/SocialLink/SocialLink';
 import { socialNavigation } from '@/constants';
 import { homePageHeader } from '@/content/homePageContent';
 import { getAllArticles } from '@/lib/articles';
+import { pageMetadata } from '@/lib/metadata';
+import { type Metadata } from 'next';
+
+export const metadata: Metadata = {
+    ...pageMetadata({
+        description:
+            'I’m Austin, a software engineer and founder in Salt Lake City. I build enterprise software by day and ship my own products, like Backcountry Hunter and Points Mafia.',
+        path: '/',
+    }),
+    title: {
+        absolute:
+            'Austin Christensen - Software developer, founder, and outdoor enthusiast',
+    },
+};
 
 export default async function Home() {
     let articles = (await getAllArticles()).slice(0, 4);

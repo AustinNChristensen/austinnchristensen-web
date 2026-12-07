@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { Container } from '@/components/Container';
 import { socialNavigation } from '@/constants';
 import portraitImage from '@/images/portrait.jpeg';
+import { pageMetadata } from '@/lib/metadata'
 
 function SocialLink({
     className,
@@ -42,11 +43,12 @@ function MailIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
     );
 }
 
-export const metadata: Metadata = {
-    title: 'About',
-    description:
-        'I am Austin Christensen. I live in Salt Lake City, where I build software and ship products.',
-};
+export const metadata: Metadata = pageMetadata({
+  title: 'About',
+  description:
+    'I am Austin Christensen. I live in Salt Lake City, where I build software and ship products.',
+  path: '/about',
+})
 
 export default function About() {
     return (
@@ -56,7 +58,7 @@ export default function About() {
                     <div className="max-w-xs px-2.5 lg:max-w-none">
                         <Image
                             src={portraitImage}
-                            alt=""
+                            alt="Portrait of Austin Christensen"
                             sizes="(min-width: 1024px) 32rem, 20rem"
                             className="aspect-square rotate-3 rounded-2xl bg-zinc-100 object-cover dark:bg-zinc-800"
                         />

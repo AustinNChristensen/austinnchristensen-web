@@ -5,6 +5,13 @@ import remarkGfm from 'remark-gfm'
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   pageExtensions: ['js', 'jsx', 'ts', 'tsx', 'mdx'],
+  async redirects() {
+    return [
+      // The old speaking page now lives on the contact page. A permanent
+      // redirect passes any link equity along instead of a temporary 307.
+      { source: '/speaking', destination: '/contact', permanent: true },
+    ]
+  },
 }
 
 const withMDX = nextMDX({

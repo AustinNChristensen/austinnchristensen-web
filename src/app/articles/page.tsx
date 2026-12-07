@@ -4,7 +4,7 @@ import { Card } from '@/components/Card'
 import { SimpleLayout } from '@/components/SimpleLayout'
 import { type ArticleWithSlug, getAllArticles } from '@/lib/articles'
 import { formatDate } from '@/lib/formatDate'
-import { redirect } from 'next/navigation'
+import { pageMetadata } from '@/lib/metadata'
 
 function Article({ article }: { article: ArticleWithSlug }) {
   return (
@@ -35,10 +35,18 @@ function Article({ article }: { article: ArticleWithSlug }) {
   )
 }
 
-export const metadata: Metadata = {
-  title: 'Articles',
-  description:
-    'All of my long-form thoughts on programming, leadership, product design, and more, collected in chronological order.',
+const DESCRIPTION =
+  'All of my long-form thoughts on programming, leadership, product design, and more, collected in chronological order.'
+
+export async function generateMetadata(): Promise<Metadata> {
+  // Keep the index out of search results until there is something on it.
+  const articles = await getAllArticles()
+  return pageMetadata({
+    title: 'Articles',
+    description: DESCRIPTION,
+    path: '/articles',
+    noindex: articles.length === 0,
+  })
 }
 
 export default async function ArticlesIndex() {

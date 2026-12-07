@@ -3,6 +3,7 @@ import Image from 'next/image'
 import logoSmartLocker from '@/images/logos/smartLocker.svg'
 import { Card } from '@/components/Card'
 import { SimpleLayout } from '@/components/SimpleLayout'
+import { pageMetadata } from '@/lib/metadata'
 
 const projects = [
   {
@@ -56,11 +57,12 @@ function LinkIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
   )
 }
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Projects',
   description:
     'Software products I have built -- from SaaS exits to apps still in the wild.',
-}
+  path: '/projects',
+})
 
 export default function Projects() {
   return (

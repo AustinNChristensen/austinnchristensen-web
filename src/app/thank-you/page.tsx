@@ -1,11 +1,14 @@
 import { type Metadata } from 'next'
 
 import { SimpleLayout } from '@/components/SimpleLayout'
+import { pageMetadata } from '@/lib/metadata'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'You’re subscribed',
   description: 'Thanks for subscribing to my newsletter.',
-}
+  path: '/thank-you',
+  noindex: true,
+})
 
 export default function ThankYou() {
   return (
