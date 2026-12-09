@@ -52,7 +52,7 @@ export const socialNavigation = [
     },
     {
         name: 'X',
-        visible: false,
+        visible: true,
         href: 'https://twitter.com/theAustinNC',
         icon: XIcon
     },

@@ -11,7 +11,7 @@ const SHARE_IMAGE = {
   url: '/opengraph-image',
   width: 1200,
   height: 630,
-  alt: 'Austin Christensen - Software developer, founder, and outdoor enthusiast',
+  alt: 'Austin Christensen - I build, buy, and run small software businesses with AI agents',
 }
 
 /**

@@ -7,7 +7,7 @@ import { useRouter } from 'next/navigation'
 import { AppContext } from '@/app/providers'
 import { Container } from '@/components/Container'
 import { Prose } from '@/components/Prose'
-import { type Post, type PostKind, postHref } from '@/lib/articles'
+import type { Post, PostKind } from '@/lib/articles'
 import { formatDate } from '@/lib/formatDate'
 import { SITE_NAME, SITE_URL } from '@/lib/metadata'
 
@@ -55,7 +55,7 @@ export function ArticleLayout({
 }) {
   let router = useRouter()
   let { previousPathname } = useContext(AppContext)
-  let url = `${SITE_URL}${postHref(kind, slug)}`
+  let url = `${SITE_URL}/${kind === 'note' ? 'notes' : 'articles'}/${slug}`
 
   return (
     <Container className="mt-16 lg:mt-32">

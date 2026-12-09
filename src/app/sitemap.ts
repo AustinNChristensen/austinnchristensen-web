@@ -4,7 +4,15 @@ import { getAllPosts } from '@/lib/articles'
 import { SITE_URL } from '@/lib/metadata'
 import { getAllSkills } from '@/lib/skills'
 
-const STATIC_PATHS = ['/', '/about', '/projects', '/skills', '/uses', '/contact']
+const STATIC_PATHS = [
+  '/',
+  '/about',
+  '/projects',
+  '/skills',
+  '/newsletter',
+  '/uses',
+  '/contact',
+]
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const posts = await getAllPosts()

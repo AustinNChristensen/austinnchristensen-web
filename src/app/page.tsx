@@ -4,24 +4,26 @@ import { PhotosHomeBanner } from '@/components/PhotosHomeBanner/PhotosHomeBanner
 import { SocialLink } from '@/components/SocialLink/SocialLink';
 import { socialNavigation } from '@/constants';
 import { homePageHeader } from '@/content/homePageContent';
-import { getAllArticles } from '@/lib/articles';
+import { getAllPosts } from '@/lib/articles';
 import { pageMetadata } from '@/lib/metadata';
+import { getAllSkills } from '@/lib/skills';
 import { type Metadata } from 'next';
+
+const HOME_TITLE =
+    'Austin Christensen - I build, buy, and run small software businesses with AI agents';
 
 export const metadata: Metadata = {
     ...pageMetadata({
         description:
-            'I’m Austin, a software engineer and founder in Salt Lake City. I build enterprise software by day and ship my own products, like Backcountry Hunter and Points Mafia.',
+            'Austin Christensen builds, buys, and runs small software businesses with AI agents through Christensen Equity, and publishes the playbooks for free.',
         path: '/',
     }),
-    title: {
-        absolute:
-            'Austin Christensen - Software developer, founder, and outdoor enthusiast',
-    },
+    title: { absolute: HOME_TITLE },
 };
 
 export default async function Home() {
-    let articles = (await getAllArticles()).slice(0, 4);
+    let articles = (await getAllPosts()).slice(0, 4);
+    const skillCount = getAllSkills().length;
 
     return (
         <>
@@ -48,7 +50,7 @@ export default async function Home() {
                 </div>
             </Container>
             <PhotosHomeBanner />
-            <ArticlesHomePreview articles={articles} />
+            <ArticlesHomePreview articles={articles} skillCount={skillCount} />
         </>
     );
 }

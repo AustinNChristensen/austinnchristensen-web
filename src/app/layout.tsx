@@ -8,9 +8,9 @@ import { SITE_NAME, SITE_URL } from '@/lib/metadata'
 import '@/styles/tailwind.css'
 
 const DEFAULT_TITLE =
-  'Austin Christensen - Software developer, founder, and outdoor enthusiast'
+  'Austin Christensen - I build, buy, and run small software businesses with AI agents'
 const DEFAULT_DESCRIPTION =
-  'I’m Austin, a software engineer and founder in Salt Lake City. I build enterprise software by day and ship my own products, like Backcountry Hunter and Points Mafia.'
+  'Austin Christensen builds, buys, and runs small software businesses with AI agents through Christensen Equity, and publishes the playbooks for free.'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
