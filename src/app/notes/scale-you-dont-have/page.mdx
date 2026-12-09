@@ -1,0 +1,26 @@
+import { ArticleLayout } from '@/components/ArticleLayout'
+import { postMetadata } from '@/lib/metadata'
+
+export const post = {
+  author: 'Austin Christensen',
+  date: '2026-12-09',
+  title: 'Stop building for scale you don’t have',
+  description:
+    'One big-company engineering habit that kills small software companies, and one worth keeping.',
+}
+
+export const metadata = postMetadata(post, '/notes/scale-you-dont-have')
+
+export default (props) => (
+  <ArticleLayout post={post} kind="note" slug="scale-you-dont-have" {...props} />
+)
+
+The big-company engineering habit that kills small software companies: building for scale you don’t have.
+
+Queues for traffic that never shows up. Microservices for a team of one. Weeks of infrastructure before the first customer pays. All of it feels responsible, and all of it is time not spent finding out whether anyone wants the thing.
+
+The habit worth keeping: writing things down.
+
+Every playbook I run my businesses on started as a doc nobody asked me to write. At a big company that doc helps the next engineer. In a one-person company it does more: it’s what lets an AI agent do the job the way I would.
+
+Skip the architecture. Keep the docs.

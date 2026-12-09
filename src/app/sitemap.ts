@@ -1,13 +1,13 @@
 import { type MetadataRoute } from 'next'
 
-import { getAllArticles } from '@/lib/articles'
+import { getAllPosts } from '@/lib/articles'
 import { SITE_URL } from '@/lib/metadata'
 import { getAllSkills } from '@/lib/skills'
 
 const STATIC_PATHS = ['/', '/about', '/projects', '/skills', '/uses', '/contact']
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const articles = await getAllArticles()
+  const posts = await getAllPosts()
 
   return [
     ...STATIC_PATHS.map((path) => ({
@@ -20,13 +20,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'monthly' as const,
       priority: 0.6,
     })),
-    ...(articles.length > 0
+    ...(posts.length > 0
       ? [
-          { url: `${SITE_URL}/articles`, priority: 0.7 },
-          ...articles.map((article) => ({
-            url: `${SITE_URL}/articles/${article.slug}`,
-            lastModified: new Date(article.date),
-            priority: 0.7,
+          {
+            url: `${SITE_URL}/writing`,
+            lastModified: new Date(posts[0].date),
+            changeFrequency: 'weekly' as const,
+            priority: 0.8,
+          },
+          ...posts.map((post) => ({
+            url: `${SITE_URL}${post.href}`,
+            lastModified: new Date(post.date),
+            priority: post.kind === 'article' ? 0.7 : 0.5,
           })),
         ]
       : []),

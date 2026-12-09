@@ -55,3 +55,27 @@ export function pageMetadata({
     ...(noindex ? { robots: { index: false, follow: true } } : {}),
   }
 }
+
+/**
+ * Metadata for an article or note page. Drafts are kept out of search.
+ */
+export function postMetadata(
+  post: { title: string; description: string; date: string; draft?: boolean },
+  path: string,
+): Metadata {
+  const base = pageMetadata({
+    title: post.title,
+    description: post.description,
+    path,
+    noindex: post.draft,
+  })
+  return {
+    ...base,
+    openGraph: {
+      ...base.openGraph,
+      type: 'article',
+      publishedTime: post.date,
+      authors: [SITE_NAME],
+    },
+  }
+}
