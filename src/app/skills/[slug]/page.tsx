@@ -40,8 +40,11 @@ export function generateStaticParams() {
   return getAllSkills().map((s) => ({ slug: s.name }))
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
-  const skill = getSkill(params.slug)
+type Props = { params: Promise<{ slug: string }> }
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params
+  const skill = getSkill(slug)
   if (!skill) return {}
   return pageMetadata({
     title: `${skill.title} skill`,
@@ -50,8 +53,9 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   })
 }
 
-export default function SkillPage({ params }: { params: { slug: string } }) {
-  const skill = getSkill(params.slug)
+export default async function SkillPage({ params }: Props) {
+  const { slug } = await params
+  const skill = getSkill(slug)
   if (!skill) notFound()
 
   const html = marked.parse(skill.body, { async: false, gfm: true })

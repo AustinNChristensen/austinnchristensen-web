@@ -2,7 +2,6 @@ import { type Metadata } from 'next'
 import Link from 'next/link'
 
 import { SimpleLayout } from '@/components/SimpleLayout'
-import { GitHubIcon, LinkedInIcon, XIcon } from '@/components/SocialIcons'
 import { pageMetadata } from '@/lib/metadata'
 import { GitHubIcon, XIcon } from '@/components/SocialIcons'
 
