@@ -1,0 +1,72 @@
+import { ArticleLayout } from '@/components/ArticleLayout'
+import { postMetadata } from '@/lib/metadata'
+
+export const post = {
+  author: 'Austin Christensen',
+  date: '2026-12-10',
+  title: 'Building Backcountry Hunter: software for a niche I actually live in',
+  description:
+    'Why I built a gear loadout app for hunters, how it’s built and grown with a team of one, and what I’d tell anyone building for their own hobby.',
+  // Fill in every [bracket] with your own facts, set the real publish date,
+  // then delete this line to publish.
+  draft: true,
+}
+
+export const metadata = postMetadata(
+  post,
+  '/articles/backcountry-hunter-building-in-a-niche',
+)
+
+export default (props) => (
+  <ArticleLayout
+    post={post}
+    kind="article"
+    slug="backcountry-hunter-building-in-a-niche"
+    {...props}
+  />
+)
+
+Every fall I plan an elk hunt, and every fall I used to plan it in a spreadsheet: every piece of gear, what it weighs, what it cost, and whether it earns its spot in the pack. Every hunter I know has a version of that spreadsheet. None of them are any good.
+
+So I built [Backcountry Hunter](https://www.backcountryhunter.app), a web app for building gear loadouts, tracking pack weight, and sharing your setup with the people you hunt with.
+
+## The problem with the spreadsheet
+
+A spreadsheet can add up weights. It can’t tell you what other hunters carry for the same hunt, what a lighter version of your sleeping bag would save, or let your hunting partner see the list without emailing a file around. And it doesn’t fit in your pocket when you’re standing at the trailhead with no cell service.
+
+Backcountry Hunter does a few things:
+
+- **Loadouts.** Build a gear list for a specific hunt, with base weight and total weight worked out for you.
+- **A shared gear catalog.** Real weights and prices, so you aren’t weighing every item yourself.
+- **Browse by species.** See what other hunters carry: elk, mule deer, whitetail, bear, turkey.
+- **Printable lists.** A clean paper checklist for when the phone is useless.
+- **Creator loadouts.** People with an audience can publish their setup with affiliate links and see what gets clicked.
+
+## Why build for your own hobby
+
+The usual advice is not to build for yourself. I think it’s half right. Building for yourself is dangerous when you’re the only customer. It’s an advantage when you’re a typical one.
+
+Building Backcountry Hunter, I never had to guess what a hunter cares about on day four of a hunt. I knew which fields matter (weight, and whether it’s worn or packed) and which don’t. **[One feature decision you made because you hunt, that an outsider would have gotten wrong.]**
+
+## How it’s built with a team of one
+
+There is no team. **[How you split the work with AI agents: e.g. agents write most of the code from a written spec, open pull requests, and you review and merge. Name the tools only if you want to.]**
+
+The playbooks behind that are the same ones I publish for free: [`tech-spec`](/skills/tech-spec) to turn a feature into PR-sized pieces, [`agent-task-brief`](/skills/agent-task-brief) to hand each piece to a coding agent, and [`review-to-prs`](/skills/review-to-prs) to audit an area and ship the fixes as small, reviewable changes.
+
+**[One honest thing that went wrong: a bug an agent shipped, a feature you had to rip out, a week lost to the wrong idea.]**
+
+## How it grows
+
+Hunters search for very specific things: an elk hunting gear list, archery versus rifle kit, how much a backcountry pack should weigh. So a big part of growth is useful guides that answer those questions and link straight into the loadout builder. **[What’s working so far: search traffic, creators, word of mouth? Any number you’re comfortable sharing.]**
+
+The other part is creators. Hunters already trust a handful of people for gear advice. Giving those people a better way to share their setup, and a cut when someone buys from it, makes them a distribution channel instead of a competitor. **[Where this stands today.]**
+
+## What I’d tell anyone building for their own niche
+
+1. **Use it yourself, for real.** My own elk loadout is on the site. If it isn’t good enough for my hunt, it isn’t done.
+2. **Start where the spreadsheet is.** If people are already tracking something by hand, the demand is proven. Your job is to be obviously better than the spreadsheet.
+3. **Write the guide before the feature.** The questions people search for tell you what to build next.
+4. **[Your fourth lesson.]**
+
+If you hunt or backpack, [build a loadout](https://www.backcountryhunter.app) and tell me what’s missing.
