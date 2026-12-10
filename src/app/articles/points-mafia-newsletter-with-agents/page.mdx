@@ -1,0 +1,71 @@
+import { ArticleLayout } from '@/components/ArticleLayout'
+import { postMetadata } from '@/lib/metadata'
+
+export const post = {
+  author: 'Austin Christensen',
+  date: '2026-12-10',
+  title: 'How I run a weekly points newsletter with AI agents and no team',
+  description:
+    'Points Mafia publishes every week without a writer on staff. Here’s the workflow, where the agents help, and the one rule they never break.',
+  // Fill in every [bracket] with your own facts, set the real publish date,
+  // then delete this line to publish.
+  draft: true,
+}
+
+export const metadata = postMetadata(
+  post,
+  '/articles/points-mafia-newsletter-with-agents',
+)
+
+export default (props) => (
+  <ArticleLayout
+    post={post}
+    kind="article"
+    slug="points-mafia-newsletter-with-agents"
+    {...props}
+  />
+)
+
+[Points Mafia](https://www.pointsmafia.com) is a free weekly newsletter and website about credit card points and miles. The pitch is simple: the math on cards, bonuses and award travel, without the affiliate hype that fills most of the points internet.
+
+It publishes every week. There’s no writer on staff and no editor. There’s me, and a set of AI agents that do the parts of publishing that used to eat my weekends.
+
+## Why points
+
+**[Why you started it: your own travel, friends asking you which card to get, frustration with affiliate-driven advice?]**
+
+Points is a good niche for a small publication. The rules change constantly (transfer ratios move, programs devalue, bonuses come and go), so there’s always something new to say, and readers have a real reason to open the email: missing a change can cost them money.
+
+## The weekly workflow
+
+Here’s roughly how an issue gets made. **[Correct anything that isn’t how you actually do it.]**
+
+1. **Watch for changes.** Agents keep an eye on program and card changes: transfer ratio updates, new bonuses, devaluations, status deadlines. Most weeks the lead story comes from here, like Bilt’s Hyatt transfer ratio dropping to 4:3 on January 1, or Delta’s qualifying dollars resetting.
+2. **Do the math.** For each change, an agent works out what it means in plain numbers: what 10,000 points are worth before and after, what a status gap costs to close each way. I check every number.
+3. **Draft.** An agent drafts the issue in the Points Mafia voice from a written style guide: short, direct, and always ending in what the reader should actually do.
+4. **Review.** I read every issue before it goes out. **[How long this takes you, and what you most often change.]**
+5. **Repurpose.** The issue becomes social posts and, when it’s evergreen, a guide on the site, like the airline booking guides for Delta, United, American and others.
+
+## The rule the agents never break
+
+Nothing publishes without me. Agents draft, calculate and suggest. They don’t send.
+
+That’s not caution for its own sake. Points content is advice about people’s money, and a wrong transfer ratio or an expired bonus presented as live is the fastest way to lose a reader’s trust. An agent is confident by default. The review step is where the judgment lives.
+
+## What the agents are good at, and what they’re not
+
+**Good at:** keeping up with a firehose of small changes, turning a dense terms page into a plain-English summary, doing the same calculation the same way every time, and turning one issue into five posts.
+
+**Not good at:** knowing which change actually matters to readers, having an opinion worth reading, and noticing when a deal is technically true but practically useless. **[One real example where an agent got something wrong, or right in a way that surprised you.]**
+
+## Where it stands
+
+**[Subscriber count, open rate or growth you are comfortable sharing. If you’d rather not share numbers, describe what has grown: number of guides, how many weeks in a row it has published.]**
+
+**[What’s next for Points Mafia.]**
+
+## Take the playbook
+
+The newsletter workflow is written down as free skills: [`newsletter-issue`](/skills/newsletter-issue) for drafting an issue, [`content-repurposer`](/skills/content-repurposer) for turning it into posts, and [`seo-content-brief`](/skills/seo-content-brief) for the guides. If you run a small publication, start with the first one and keep the human review step.
+
+And if you want the points math every week, [Points Mafia is free](https://www.pointsmafia.com).

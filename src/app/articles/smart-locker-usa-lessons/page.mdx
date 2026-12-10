@@ -1,0 +1,78 @@
+import { ArticleLayout } from '@/components/ArticleLayout'
+import { postMetadata } from '@/lib/metadata'
+
+export const post = {
+  author: 'Austin Christensen',
+  date: '2026-12-10',
+  title: 'What I learned building and selling Smart Locker USA',
+  description:
+    'A small SaaS for meat processors, from the first customer to the sale, and what it changed about how I build and buy software businesses.',
+  // Fill in every [bracket] with your own facts, set the real publish date,
+  // then delete this line to publish.
+  draft: true,
+}
+
+export const metadata = postMetadata(post, '/articles/smart-locker-usa-lessons')
+
+export default (props) => (
+  <ArticleLayout
+    post={post}
+    kind="article"
+    slug="smart-locker-usa-lessons"
+    {...props}
+  />
+)
+
+Smart Locker USA was software for meat processors. It digitized the locker room: which customer’s order was in which locker, when it was ready, and when it got picked up. It is not a glamorous market, which turned out to be the best thing about it.
+
+I built it, grew it and sold it. This is the honest version of how that went, and what it taught me about the kind of software business worth building or buying.
+
+## The problem
+
+**[How the idea started. Who you saw struggling with lockers and pickups, and what they were doing before: paper tickets, phone calls, a whiteboard?]**
+
+Most meat processors are family businesses with seasonal spikes. During hunting season and around holidays, a shop can go from quiet to hundreds of orders waiting for pickup. Every one of them is a phone call asking “is it ready yet?”, and every mix-up is a customer who walks away with the wrong order or doesn’t come back.
+
+## The first version
+
+**[What the product did on day one. Be specific: one screen? Text notifications? Locker assignment?]**
+
+The first customer was **[who, and how you found them]**. **[What they paid, or whether the first install was free in exchange for feedback.]**
+
+What I got right early was scope. The first version did one job, and it did it in the shop, on the shop’s schedule. **[Adjust if this isn’t true. What did you leave out on purpose?]**
+
+## What grew it
+
+**[How customers found you: referrals between processors, trade shows, direct outreach, equipment partners?]**
+
+**[What the product did by the time you sold it, compared with day one.]**
+
+**[Rough numbers you are comfortable sharing: number of processors, revenue range, years from first line of code to sale.]**
+
+## Selling to meat processors
+
+Selling software to people who work with their hands all day is its own skill. **[The hardest part: trust, time, seasonality, pricing, getting them to change a habit?]**
+
+What worked was **[e.g. showing up in person, letting one shop vouch for you to the next, pricing that matched how they think about cost]**.
+
+## The sale
+
+**[Why you sold. How the buyer found you, or you them. How long it took from first conversation to close.]**
+
+**[One thing that surprised you about the process: diligence, valuation, the paperwork, what the buyer cared about.]**
+
+## Three lessons
+
+1. **Boring markets are a feature.** Nobody was building for meat processors, so there was no race. The customers had a real, recurring, expensive problem and very few alternatives. **[Edit to match your experience.]**
+2. **The owner is the risk, and the buyer knows it.** When it came time to sell, the question wasn’t whether the software worked. It was how much of the business lived in my head. **[What you had to document or hand off before a buyer would get comfortable.]**
+3. **[Your third lesson. Something about pricing, support, churn or distribution that you would tell a first-time founder.]**
+
+## What I would do differently today
+
+If I built Smart Locker again today, **[what you would hand to AI agents from day one: onboarding, support replies, follow-ups, the sales pipeline, docs?]**. The parts that took the most of my time were **[what]**, and those are exactly the parts I now write down as playbooks so an agent can do them the way I would.
+
+## How it changed what I build and buy
+
+Smart Locker is why Christensen Equity looks for small, unglamorous software businesses with a clear customer and a recurring problem. **[One specific thing you now look for, or walk away from, because of Smart Locker.]**
+
+It’s also why I screen every business for owner dependence first. I wrote that screen down as a free playbook: [`acquisition-screen`](/skills/acquisition-screen).

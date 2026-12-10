@@ -1,0 +1,75 @@
+import { ArticleLayout } from '@/components/ArticleLayout'
+import { postMetadata } from '@/lib/metadata'
+
+export const post = {
+  author: 'Austin Christensen',
+  date: '2026-12-10',
+  title: 'How I screen a small software business for sale',
+  description:
+    'Listings are marketing documents. Here’s the skeptical first pass I run before I spend a dollar or an hour on diligence.',
+  // Fill in every [bracket] with your own facts, set the real publish date,
+  // then delete this line to publish.
+  draft: true,
+}
+
+export const metadata = postMetadata(
+  post,
+  '/articles/how-i-screen-software-businesses',
+)
+
+export default (props) => (
+  <ArticleLayout
+    post={post}
+    kind="article"
+    slug="how-i-screen-software-businesses"
+    {...props}
+  />
+)
+
+Through Christensen Equity I look at small software businesses for sale much more often than I buy them. That’s the point. Most deals should be passed on in the first hour, and the job of a good screen is to find the reason quickly.
+
+I’ve been on the other side of the table. When I sold Smart Locker USA, I learned what a buyer actually worries about, and it’s rarely what the listing talks about.
+
+This is the first-pass screen I run on every listing. I’ve also published it as a free agent playbook, [`acquisition-screen`](/skills/acquisition-screen), so an AI agent can run it the same way every time.
+
+## Start from the right assumption
+
+A listing is written by a seller and a broker who both want the highest price. That doesn’t make them dishonest. It does mean every number is presented in its best light. So I start from one assumption: the earnings are overstated until shown otherwise.
+
+## The screen
+
+**1. Pull out the facts.** Asking price, revenue, stated earnings, the multiple the ask implies, how many years of history are provided, what’s included and why the owner is selling. Half of all listings fall apart right here, because the numbers don’t add up or a key one is missing.
+
+**2. Check which earnings they mean.** Seller’s discretionary earnings (SDE) include one owner’s salary. EBITDA assumes someone is paid to run it. If I’d need to hire an operator, I value it on EBITDA, and the price usually looks very different.
+
+**3. Question every add-back.** Add-backs are expenses the seller says a new owner won’t have. I sort each one into credible (a true one-time cost), questionable (a “one-time” cost that shows up every year) and not acceptable (personal spending with no evidence, or income that isn’t on the books). Then I recompute earnings with only the credible ones.
+
+**4. Look at the trend.** Declining earnings with a high multiple is the classic trap. A sudden jump in the year of the sale is a question, not a selling point.
+
+**5. Score the risks.** For a small software business, the ones that matter most:
+
+- **Owner dependence.** Does the product, the sales or the support live in the owner’s head? This is the one I weigh most, because I’ve been that owner.
+- **Customer concentration.** Does one customer bring in more than about 10 to 15 percent of revenue?
+- **Platform dependence.** One app store, one marketplace, one ad channel, one API that could change its terms.
+- **Revenue quality.** Recurring subscriptions are worth more than one-off projects.
+- **Technical debt.** Will I spend the first year rewriting it?
+
+**6. Build a rough value range.** A low, middle and high multiple on the adjusted earnings, with a one-line reason for where the business sits. These are rules of thumb that vary a lot by industry, size and market, so I treat them as a sanity check, not a price.
+
+**7. Make the call.** Pass, dig deeper, or (rarely) strong interest. “Dig deeper” always comes with the three questions that would change my mind.
+
+## What I look for
+
+**[Christensen Equity’s buy box in a few lines: size, type of software, how hands-on you want to be, how you plan to finance.]**
+
+The businesses I like look a lot like Smart Locker did: a clear customer, a recurring problem that costs them money, and a market too small or too unglamorous to attract a crowd.
+
+**[An example screen, anonymized: “The last listing I passed on was a ___ asking ___. The add-backs included ___, and the owner was the only person who ___.” Or how many listings you’ve screened and how many survived.]**
+
+## Run it yourself
+
+If you’re looking at businesses to buy, take the playbook: [`acquisition-screen`](/skills/acquisition-screen) for the first pass, and [`due-diligence-checklist`](/skills/due-diligence-checklist) for the rare one that survives.
+
+This is how I screen deals, not investment, legal or tax advice. Before you sign anything, have a CPA, an attorney and your lender look at it.
+
+**[If you are open to hearing from sellers, a line here: “If you own a small software business and are thinking about selling, email me.”]**
