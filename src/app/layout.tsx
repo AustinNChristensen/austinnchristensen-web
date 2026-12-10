@@ -6,6 +6,7 @@ import { Layout } from '@/components/Layout'
 import { SITE_NAME, SITE_URL } from '@/lib/metadata'
 
 import '@/styles/tailwind.css'
+import '@/styles/prism.css'
 
 const DEFAULT_TITLE =
   'Austin Christensen - Software developer, founder, and outdoor enthusiast'

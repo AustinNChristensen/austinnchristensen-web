@@ -16,6 +16,7 @@ import clsx from 'clsx'
 import { Container } from '@/components/Container'
 import avatarImage from '@/images/avatar.jpeg'
 import { navigationItems } from '@/constants'
+import { useMounted } from '@/lib/useMounted'
 
 function CloseIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
   return (
@@ -173,11 +174,7 @@ function DesktopNavigation(props: React.ComponentPropsWithoutRef<'nav'>) {
 function ThemeToggle() {
   let { resolvedTheme, setTheme } = useTheme()
   let otherTheme = resolvedTheme === 'dark' ? 'light' : 'dark'
-  let [mounted, setMounted] = useState(false)
-
-  useEffect(() => {
-    setMounted(true)
-  }, [])
+  let mounted = useMounted()
 
   return (
     <button
