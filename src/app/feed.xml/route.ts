@@ -2,6 +2,8 @@ import assert from 'assert'
 import * as cheerio from 'cheerio'
 import { Feed } from 'feed'
 
+import { getAllPosts } from '@/lib/articles'
+
 export async function GET(req: Request) {
   let siteUrl =
     process.env.NEXT_PUBLIC_SITE_URL || 'https://www.austinchristensen.tech'
@@ -13,7 +15,8 @@ export async function GET(req: Request) {
 
   let feed = new Feed({
     title: author.name,
-    description: 'Blog by Austin Christensen',
+    description:
+      'Articles and notes by Austin Christensen on building, buying, and running small software businesses with AI agents.',
     author,
     id: siteUrl,
     link: siteUrl,
@@ -25,35 +28,26 @@ export async function GET(req: Request) {
     },
   })
 
-  let articleIds = require
-    .context('../articles', true, /\/page\.mdx$/)
-    .keys()
-    .filter((key) => key.startsWith('./'))
-    .map((key) => key.slice(2).replace(/\/page\.mdx$/, ''))
-
-  for (let id of articleIds) {
-    let url = String(new URL(`/articles/${id}`, req.url))
+  // Drafts are left out by getAllPosts.
+  for (let post of await getAllPosts()) {
+    let url = String(new URL(post.href, req.url))
     let html = await (await fetch(url)).text()
     let $ = cheerio.load(html)
 
-    let publicUrl = `${siteUrl}/articles/${id}`
-    let article = $('article').first()
-    let title = article.find('h1').first().text()
-    let date = article.find('time').first().attr('datetime')
-    let content = article.find('[data-mdx-content]').first().html()
+    let publicUrl = `${siteUrl}${post.href}`
+    let content = $('article').first().find('[data-mdx-content]').first().html()
 
-    assert(typeof title === 'string')
-    assert(typeof date === 'string')
     assert(typeof content === 'string')
 
     feed.addItem({
-      title,
+      title: post.title,
       id: publicUrl,
       link: publicUrl,
+      description: post.description,
       content,
       author: [author],
       contributor: [author],
-      date: new Date(date),
+      date: new Date(post.date),
     })
   }
 

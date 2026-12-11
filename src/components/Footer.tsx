@@ -29,6 +29,8 @@ export function Footer() {
             <div className="flex flex-col items-center justify-between gap-6 sm:flex-row">
               <div className="flex flex-wrap justify-center gap-x-6 gap-y-1 text-sm font-medium text-zinc-800 dark:text-zinc-200">
                 {navigationItems.map((item) => item.visible && <NavLink key={item.href} href={item.href}>{item.name}</NavLink>)}
+                <NavLink href="/newsletter">Newsletter</NavLink>
+                <NavLink href="/feed.xml">RSS</NavLink>
               </div>
               <p className="text-sm text-zinc-400 dark:text-zinc-500">
                 &copy; {new Date().getFullYear()} Austin Christensen. All rights
