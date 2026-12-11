@@ -1,17 +1,22 @@
 'use client'
 
-import { createContext, useEffect, useRef } from 'react'
+import { createContext, useEffect, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import { ThemeProvider, useTheme } from 'next-themes'
 
+// Tracks the value from the previous render without reading a ref during
+// render (which React 19 disallows). See react.dev "storing information from
+// previous renders".
 function usePrevious<T>(value: T) {
-  let ref = useRef<T>()
+  let [current, setCurrent] = useState(value)
+  let [previous, setPrevious] = useState<T | undefined>(undefined)
 
-  useEffect(() => {
-    ref.current = value
-  }, [value])
+  if (value !== current) {
+    setPrevious(current)
+    setCurrent(value)
+  }
 
-  return ref.current
+  return previous
 }
 
 function ThemeWatcher() {

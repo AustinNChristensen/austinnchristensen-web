@@ -7,8 +7,12 @@ export function generateStaticParams() {
   return getAllSkills().map((s) => ({ slug: s.name }))
 }
 
-export function GET(_req: Request, { params }: { params: { slug: string } }) {
-  const skill = getSkill(params.slug)
+export async function GET(
+  _req: Request,
+  { params }: { params: Promise<{ slug: string }> },
+) {
+  const { slug } = await params
+  const skill = getSkill(slug)
   if (!skill) return new Response('Not found', { status: 404 })
   return new Response(skill.raw, {
     headers: {
