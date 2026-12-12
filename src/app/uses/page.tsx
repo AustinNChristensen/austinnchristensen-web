@@ -61,7 +61,6 @@ const UsesItems = [
             },
             {
                 title: 'CODE V3 104-Key Mechanical Keyboard',
-                link: 'https://www.wasdkeyboards.com/code-v3-104-key-mechanical-keyboard-cherry-mx-green.html',
                 description:
                     'I’ve been using this keyboard for a few years now and I love it. The Cherry MX Green switches are a bit heavier than the more common Cherry MX Blue switches but I like the tactile feel and the sound they make. The build quality is top notch and the keycaps are made of PBT plastic which is more durable than the ABS plastic used in most keyboards.',
             },
@@ -78,7 +77,6 @@ const UsesItems = [
             },
             {
                 title: 'Autonomous Desk Expanse',
-                link: 'https://www.autonomous.ai/standing-desks/autonomous-desk-expanse-xl',
                 description:
                     'Similar to the chair, this desk is a great value for the price. It’s a sit/stand desk with a motorized lift. It’s sturdy and has a nice finish. I have the 70” version and it has plenty of room for my monitor, keyboard, and other desk accessories.',
             },

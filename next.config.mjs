@@ -8,6 +8,9 @@ const nextConfig = {
       // The old speaking page now lives on the contact page. A permanent
       // redirect passes any link equity along instead of a temporary 307.
       { source: '/speaking', destination: '/contact', permanent: true },
+      // Articles and notes share one index at /writing.
+      { source: '/articles', destination: '/writing', permanent: true },
+      { source: '/notes', destination: '/writing', permanent: true },
     ]
   },
 }

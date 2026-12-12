@@ -1,0 +1,30 @@
+import { ArticleLayout } from '@/components/ArticleLayout'
+import { postMetadata } from '@/lib/metadata'
+
+export const post = {
+  author: 'Austin Christensen',
+  date: '2026-12-09',
+  title: 'Prompts are conversations. Playbooks are operations.',
+  description:
+    'The people getting real work out of AI agents aren’t writing better prompts. They’re writing playbooks.',
+}
+
+export const metadata = postMetadata(post, '/notes/playbooks-not-prompts')
+
+export default (props) => (
+  <ArticleLayout post={post} kind="note" slug="playbooks-not-prompts" {...props} />
+)
+
+Most people using AI agents are writing prompts. The people getting real work out of them are writing playbooks.
+
+A playbook has three parts:
+
+1. **Inputs.** What the agent gets to work with, and where it comes from.
+2. **An exact output.** The file, the sections, the format. Not “a summary”, but the summary you would have written.
+3. **A list of things the agent must never do alone.** Send, spend, merge.
+
+A prompt gets you a good answer once. A playbook gets you the same good work every week, from any agent, without you in the loop until it matters.
+
+Prompts are conversations. Playbooks are operations.
+
+I publish mine for free in the [skills library](/skills).

@@ -11,7 +11,7 @@ const SHARE_IMAGE = {
   url: '/opengraph-image',
   width: 1200,
   height: 630,
-  alt: 'Austin Christensen - Software developer, founder, and outdoor enthusiast',
+  alt: 'Austin Christensen - I build, buy, and run small software businesses with AI agents',
 }
 
 /**
@@ -53,5 +53,29 @@ export function pageMetadata({
       images: [SHARE_IMAGE],
     },
     ...(noindex ? { robots: { index: false, follow: true } } : {}),
+  }
+}
+
+/**
+ * Metadata for an article or note page. Drafts are kept out of search.
+ */
+export function postMetadata(
+  post: { title: string; description: string; date: string; draft?: boolean },
+  path: string,
+): Metadata {
+  const base = pageMetadata({
+    title: post.title,
+    description: post.description,
+    path,
+    noindex: post.draft,
+  })
+  return {
+    ...base,
+    openGraph: {
+      ...base.openGraph,
+      type: 'article',
+      publishedTime: post.date,
+      authors: [SITE_NAME],
+    },
   }
 }

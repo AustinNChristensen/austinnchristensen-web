@@ -1,0 +1,61 @@
+import { ArticleLayout } from '@/components/ArticleLayout'
+import { postMetadata } from '@/lib/metadata'
+
+export const post = {
+  author: 'Austin Christensen',
+  date: '2026-12-09',
+  title: 'The 44 AI agent skills I use to run my businesses',
+  description:
+    'Free, open, and installable in one command. Here’s what’s in the library and how I actually use it.',
+  // Fill in the two [Add ...] notes below, set the real publish date, then
+  // delete this line to publish.
+  draft: true,
+}
+
+export const metadata = postMetadata(post, '/articles/ai-agent-skills-library')
+
+export default (props) => (
+  <ArticleLayout
+    post={post}
+    kind="article"
+    slug="ai-agent-skills-library"
+    {...props}
+  />
+)
+
+I run a handful of small software businesses through Christensen Equity, my holding company: BrandMan, Backcountry Hunter and Points Mafia, with Smart Locker USA behind me as an exit. There is no team. There’s me, a lot of evenings, and a set of AI agents that do work I used to think needed hires.
+
+The agents aren’t the interesting part. Everyone has access to the same models. What makes them useful is the instructions they follow: a written playbook for each job, specific enough that the agent does it the way I would, and strict enough that it stops and asks when it should.
+
+I’ve turned those playbooks into 44 skills and published them for free at [austinchristensen.tech/skills](/skills). Each one is a single `SKILL.md` file you can read in five minutes, copy, or install in Claude Code with one command.
+
+## What’s in the library
+
+The skills fall into a few groups:
+
+- **Venture building.** Taking an idea from napkin to a go/no-go: [`product-ideation`](/skills/product-ideation), [`market-research`](/skills/market-research), [`define-icp`](/skills/define-icp), [`revenue-model`](/skills/revenue-model), [`offer-design`](/skills/offer-design), [`tech-spec`](/skills/tech-spec), and [`new-venture-plan`](/skills/new-venture-plan), which chains them together in one pass.
+- **Marketing and growth.** [`ad-copy`](/skills/ad-copy), [`ad-targeting`](/skills/ad-targeting), [`landing-page-copy`](/skills/landing-page-copy), [`cold-outreach-email`](/skills/cold-outreach-email), [`seo-content-brief`](/skills/seo-content-brief), [`newsletter-issue`](/skills/newsletter-issue) and [`content-repurposer`](/skills/content-repurposer).
+- **Operations.** [`kpi-scorecard`](/skills/kpi-scorecard), [`weekly-review`](/skills/weekly-review), [`sop-writer`](/skills/sop-writer), [`meeting-to-actions`](/skills/meeting-to-actions), [`decision-memo`](/skills/decision-memo), [`vendor-evaluation`](/skills/vendor-evaluation) and [`ops-leak-audit`](/skills/ops-leak-audit).
+- **Buying businesses.** [`acquisition-screen`](/skills/acquisition-screen) for a fast, skeptical first pass on a listing, and [`due-diligence-checklist`](/skills/due-diligence-checklist) for when one survives.
+- **Engineering with agents.** [`agent-task-brief`](/skills/agent-task-brief), [`coding-agent-handoff`](/skills/coding-agent-handoff), [`review-to-prs`](/skills/review-to-prs), [`safe-db-migration`](/skills/safe-db-migration), [`dependency-upgrade`](/skills/dependency-upgrade), [`secrets-hygiene`](/skills/secrets-hygiene) and [`incident-postmortem`](/skills/incident-postmortem).
+
+## Three I use every week
+
+**[`acquisition-screen`](/skills/acquisition-screen).** I look at small software businesses for sale more often than I buy them, which is the point. This skill takes a listing or a broker teaser and runs the same skeptical checks every time: where the revenue really comes from, what breaks if the owner leaves, what the numbers don’t say. It ends with a pass, dig or pursue call. **[Add one real example: how many listings it screened, what it caught.]**
+
+**[`weekly-review`](/skills/weekly-review).** Every Sunday an agent gathers open pull requests, issues and in-flight work across every repo, reconciles them against my project list, and writes a five-bullet summary of what actually moved. It’s the closest thing I have to a chief of staff. **[Add: what it caught that you would have missed.]**
+
+**[`content-repurposer`](/skills/content-repurposer).** This article is its input. It turns one long piece into native posts for each platform, so writing once a week is enough to post every day.
+
+## What I’ve learned writing them
+
+1. **The output contract matters more than the instructions.** A skill that says exactly what file to produce, with what sections, gets consistent results. A skill that describes the job in general terms gets an essay.
+2. **Write down when to stop.** The best skills say clearly what the agent must not do on its own: send an email, spend money, merge a PR. Agents are confident; the playbook has to supply the judgment.
+3. **Small beats clever.** The skills that survived are short and specific. The ambitious do-everything ones were rewritten or deleted.
+4. **Skills compound.** [`new-venture-plan`](/skills/new-venture-plan) is mostly other skills chained together. Each one I write makes the next one cheaper.
+
+## Why give them away
+
+Because the playbook is not the moat. Running the businesses is. Publishing forces me to keep the skills clean enough for a stranger to use, which makes them better for me, and it’s the most honest way I know to show how I work.
+
+If you run something small, start with one: [`kpi-scorecard`](/skills/kpi-scorecard) if you don’t have a weekly number you trust, or [`acquisition-screen`](/skills/acquisition-screen) if you’re looking at businesses to buy. Then tell me what broke.

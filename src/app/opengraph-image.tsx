@@ -1,7 +1,7 @@
 import { ImageResponse } from 'next/og'
 
 export const alt =
-  'Austin Christensen - Software developer, founder, and outdoor enthusiast'
+  'Austin Christensen - I build, buy, and run small software businesses with AI agents'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
@@ -34,7 +34,7 @@ export default function OpengraphImage() {
           Austin Christensen
         </div>
         <div style={{ fontSize: 40, marginTop: 24, color: '#a1a1aa' }}>
-          Software developer, founder, and outdoor enthusiast.
+          I build, buy, and run small software businesses with AI agents.
         </div>
       </div>
     ),

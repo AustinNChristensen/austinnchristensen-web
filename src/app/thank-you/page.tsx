@@ -13,8 +13,8 @@ export const metadata: Metadata = pageMetadata({
 export default function ThankYou() {
   return (
     <SimpleLayout
-      title="Thanks for subscribing."
-      intro="I’ll send you an email any time I publish a new blog post, release a new project, or have anything interesting to share that I think you’d want to hear about. You can unsubscribe at any time, no hard feelings."
+      title="Almost done. Check your inbox."
+      intro="I just sent you an email to confirm your subscription. Once you click the link, you’ll get Operator Notes: how I build, buy, and run small software businesses with AI agents, with the playbooks and numbers. One email every week or two, and you can unsubscribe at any time."
     />
   )
 }
