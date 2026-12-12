@@ -1,7 +1,8 @@
 import { Button } from '@headlessui/react';
 
 // Kit (kit.com) form ID. Set NEXT_PUBLIC_KIT_FORM_ID in Vercel to turn the
-// form on. Kit handles double opt-in and should redirect to /thank-you
+// form on. Kit handles double opt-in and should redirect to /thank-you after submit
+// and to /welcome after confirming
 // (set in the form's settings in Kit). Without an ID the form is hidden,
 // so it never pretends to subscribe anyone.
 const KIT_FORM_ID = process.env.NEXT_PUBLIC_KIT_FORM_ID;
