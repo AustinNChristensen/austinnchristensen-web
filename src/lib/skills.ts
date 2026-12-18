@@ -46,6 +46,11 @@ export const CATEGORIES = [
     blurb: 'Structure apps so modules stay small, testable, and independent.',
   },
   {
+    slug: 'workflows',
+    name: 'Workflows',
+    blurb: 'Write specs, use them to brief agents, and turn plans into repeatable work.',
+  },
+  {
     slug: 'agent-ops',
     name: 'AI Agent Ops',
     blurb: 'Design agent workflows and skills that run reliably.',

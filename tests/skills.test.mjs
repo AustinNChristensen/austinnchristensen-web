@@ -14,6 +14,7 @@ const CATEGORIES = [
   'operations',
   'engineering',
   'app-architecture',
+  'workflows',
   'agent-ops',
   'productivity',
 ]
