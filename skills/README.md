@@ -33,4 +33,4 @@ curl -fsSL --create-dirs -o ~/.claude/skills/<name>/SKILL.md https://www.austinc
 3. Include `## Workflow` and `## Guardrails` sections. Keep each skill to a single self-contained file so one `curl` installs it.
 4. Run `npm run test:skills`. It validates the format and fails on anything personal or private (names, paths, phone numbers, email addresses) leaking into a public skill.
 
-Categories: `venture-building`, `marketing-growth`, `operations`, `engineering`, `agent-ops`, `productivity`.
+Categories: `venture-building`, `marketing-growth`, `operations`, `engineering`, `app-architecture`, `agent-ops`, `productivity`.

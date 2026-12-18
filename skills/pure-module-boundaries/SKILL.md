@@ -5,7 +5,7 @@ license: MIT
 metadata:
   title: Pure Module Boundaries
   summary: Keep domain logic in pure, versioned modules with one-way imports, and enforce the boundaries with tests instead of code review.
-  category: engineering
+  category: app-architecture
   tags: [architecture, modules, testing, typescript, boundaries]
   version: "1.0.0"
   author: Austin Christensen
