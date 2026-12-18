@@ -10,7 +10,7 @@ metadata:
   version: "1.0.0"
   author: Austin Christensen
   publisher: Christensen Equity
-  related: [kpi-scorecard, sop-writer, acquisition-screen, workflow-designer]
+  related: [kpi-scorecard, sop-writer, workflow-designer]
 ---
 
 # Ops Leak Audit
@@ -81,4 +81,4 @@ Gather what is available; the audit works with partial data and says where it is
 
 ## Handoff
 
-Write the chosen fix as a procedure with `sop-writer`, track its metric weekly with `kpi-scorecard`, and use `workflow-designer` if a step (like follow-up reminders) is a good fit for automation. In an acquisition, these leaks become the value-creation plan alongside `acquisition-screen`.
+Write the chosen fix as a procedure with `sop-writer`, track its metric weekly with `kpi-scorecard`, and use `workflow-designer` if a step (like follow-up reminders) is a good fit for automation.

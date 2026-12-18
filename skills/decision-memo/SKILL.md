@@ -10,7 +10,7 @@ metadata:
   version: "1.0.0"
   author: Austin Christensen
   publisher: Christensen Equity
-  related: [vendor-evaluation, acquisition-screen, meeting-to-actions]
+  related: [vendor-evaluation, meeting-to-actions]
 ---
 
 # Decision Memo

@@ -56,10 +56,10 @@ export default function Welcome() {
               kpi-scorecard
             </Link>{' '}
             if you don’t have one weekly number you trust, or{' '}
-            <Link href="/skills/acquisition-screen" className={linkClass}>
-              acquisition-screen
+            <Link href="/skills/ops-leak-audit" className={linkClass}>
+              ops-leak-audit
             </Link>{' '}
-            if you’re looking at businesses to buy.
+            if you’re busy but cash is tight.
           </p>
         </section>
         <section>

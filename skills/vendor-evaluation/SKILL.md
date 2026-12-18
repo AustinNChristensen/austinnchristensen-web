@@ -10,7 +10,7 @@ metadata:
   version: "1.0.0"
   author: Austin Christensen
   publisher: Christensen Equity
-  related: [decision-memo, tech-spec, sop-writer, due-diligence-checklist]
+  related: [decision-memo, tech-spec, sop-writer]
 ---
 
 # Vendor Evaluation
