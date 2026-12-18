@@ -88,6 +88,21 @@ const skills = dirs.map((dir) => {
   }
 })
 const names = new Set(dirs)
+const SKILL_FILES = ['SKILL.md', 'SPEC.md']
+// Sections every SPEC.md needs, in this order. SPEC.md is the contract a
+// skill is checked against; SKILL.md is the instructions that meet it.
+const SPEC_SECTIONS = [
+  'Problem',
+  'Users and triggers',
+  'Inputs',
+  'Outputs',
+  'Requirements',
+  'Non-goals',
+  'Guardrails',
+  'Acceptance tests',
+  'Done when',
+  'Changelog',
+]
 
 test('the library is large enough to be worth publishing', () => {
   assert.ok(skills.length >= 40, `only ${skills.length} skills`)
@@ -122,7 +137,11 @@ for (const { dir, data, content, raw, error } of skills) {
       assert.notEqual(rel, dir)
     }
 
-    assert.deepEqual(readdirSync(join(ROOT, dir)), ['SKILL.md'], 'skills must be single-file so one curl installs them')
+    const files = readdirSync(join(ROOT, dir)).sort()
+    assert.ok(
+      files.every((f) => SKILL_FILES.includes(f)) && files.includes('SKILL.md'),
+      `skills hold only SKILL.md plus an optional SPEC.md, so one curl installs them (found ${files.join(', ')})`,
+    )
     assert.match(content.trim(), /^# /, 'body starts with an H1')
     assert.match(content, /^## Workflow/m)
     assert.match(content, /^## Guardrails/m)
@@ -146,3 +165,37 @@ test('skill names referenced in prose exist', () => {
     }
   }
 })
+
+for (const dir of dirs.filter((d) => readdirSync(join(ROOT, d)).includes('SPEC.md'))) {
+  test(`skills/${dir}/SPEC.md is valid`, () => {
+    const raw = readFileSync(join(ROOT, dir, 'SPEC.md'), 'utf8')
+    const { data, content } = matter(raw)
+    const skill = matter(readFileSync(join(ROOT, dir, 'SKILL.md'), 'utf8')).data
+    assert.deepEqual(Object.keys(data).sort(), ['skill', 'skill_version', 'spec_version', 'status'])
+    assert.equal(data.skill, dir, 'skill must match folder')
+    assert.equal(data.skill_version, skill.metadata.version, 'skill_version must match SKILL.md metadata.version')
+    assert.ok(Number.isInteger(data.spec_version) && data.spec_version >= 1)
+    assert.ok(['draft', 'stable', 'deprecated'].includes(data.status), `unknown status ${data.status}`)
+    assert.match(content.trim(), /^# .+: spec$/m, 'body starts with "# <Title>: spec"')
+
+    const headings = [...content.matchAll(/^## (.+)$/gm)].map((h) => h[1].trim())
+    assert.deepEqual(headings, SPEC_SECTIONS, 'SPEC.md sections must match the format, in order')
+
+    const reqs = [...content.matchAll(/^- \*\*(R\d+)\*\*/gm)].map((r) => r[1])
+    assert.ok(reqs.length >= 3, 'at least three numbered requirements (R1, R2, ...)')
+    const tests = content.split(/^## Acceptance tests$/m)[1].split(/^## /m)[0]
+    const rows = tests.split('\n').filter((l) => /^\| T\d+ \|/.test(l))
+    assert.ok(rows.length >= 3, 'at least three acceptance tests (T1, T2, ...)')
+    for (const r of reqs) {
+      const n = Number(r.slice(1))
+      const covered = rows.some((row) =>
+        [...row.matchAll(/R(\d+)(?:[–-]R(\d+))?/g)].some(([, a, b]) => n >= +a && n <= +(b ?? a)),
+      )
+      assert.ok(covered, `${r} is not covered by any acceptance test`)
+    }
+
+    for (const pattern of FORBIDDEN) {
+      assert.doesNotMatch(content, pattern, `contains private or personal reference ${pattern}`)
+    }
+  })
+}
