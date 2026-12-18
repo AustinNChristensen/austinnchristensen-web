@@ -5,7 +5,7 @@ license: MIT
 metadata:
   title: Workflow Designer
   summary: Turn a recurring task into a durable agent worker with a trigger, approval gate, output contract, state log, and quiet path.
-  category: agent-ops
+  category: workflows
   tags: [automation, agents, workflows, operations]
   version: "1.0.0"
   author: Austin Christensen

@@ -41,6 +41,16 @@ export const CATEGORIES = [
     blurb: 'Ship reviewable code with agents without losing the plot.',
   },
   {
+    slug: 'app-architecture',
+    name: 'App Architecture',
+    blurb: 'Structure apps so modules stay small, testable, and independent.',
+  },
+  {
+    slug: 'workflows',
+    name: 'Workflows',
+    blurb: 'Write specs, use them to brief agents, and turn plans into repeatable work.',
+  },
+  {
     slug: 'agent-ops',
     name: 'AI Agent Ops',
     blurb: 'Design agent workflows and skills that run reliably.',

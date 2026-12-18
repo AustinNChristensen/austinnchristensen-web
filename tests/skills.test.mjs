@@ -13,6 +13,8 @@ const CATEGORIES = [
   'marketing-growth',
   'operations',
   'engineering',
+  'app-architecture',
+  'workflows',
   'agent-ops',
   'productivity',
 ]

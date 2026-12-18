@@ -5,7 +5,7 @@ license: MIT
 metadata:
   title: Agent Task Brief
   summary: Brief a subagent or coding agent like a peer, with goal, context, scope, definition of done, and how to report back.
-  category: agent-ops
+  category: workflows
   tags: [delegation, agents, prompts, coding]
   version: "1.0.0"
   author: Austin Christensen

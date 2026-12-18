@@ -5,7 +5,7 @@ license: MIT
 metadata:
   title: Tech Spec
   summary: Spec the MVP, not the dream. Scope, cut list, data model, flows, stack, and a PR-sized work breakdown ready for agents.
-  category: venture-building
+  category: workflows
   tags: [architecture, mvp, planning, specs]
   version: "1.0.0"
   author: Austin Christensen
